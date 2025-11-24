@@ -2,6 +2,15 @@
 const inventoryService = require('../../services/inventory.service');
 
 class InventoryController {
+    //ENDPOINT #1
+    async createProduct(req, res) {
+        try {
+            const newProduct = await inventoryService.createProduct(req.body);
+            res.status(201).json({ message: "success", data: newProduct });
+        } catch (err) {
+            res.status(400).json({ error: err.message });
+        }
+    }
 
     //ENDPOINT #2
     async getProductById(req, res) {
@@ -13,6 +22,34 @@ class InventoryController {
         }
     }
 
+    //ENDPOINT #3
+     async decrementProduct(req, res) {
+        try {
+            const items = req.body;
+            if(!Array.isArray(items) || items.length === 0) {
+                return res.status(400).json({ error: 'Body must not be a non-empty array of {product_id, quantity}' });
+            }
+            const result = await inventoryService.decrementProduct(items);
+            res.json({ message: "success", data : result });
+        } catch (err) {
+            res.status(400).json({ error: err.message });
+        }
+    }
+
+    //ENDPOINT #4
+    async incrementProduct(req, res) {
+        try {
+            const items = req.body;
+            if(!Array.isArray(items) || items.length === 0) {
+                return res.status(400).json({ error: 'Body must not be a non-empty array of {product_id, quantity}' });
+            }
+            const result = await inventoryService.incrementProduct(items);
+            res.json({ message: "success", data : result });
+        } catch (err) {
+            res.status(400).json({ error: err.message });
+        }
+    }
+
     //TEST ENDPOINTS
     async getAllProducts(req, res) {
         try {
@@ -20,15 +57,6 @@ class InventoryController {
             res.json({ message: "success", data: products });
         } catch (err) {
             res.status(500).json({ error: err.message });
-        }
-    }
-
-    async createProduct(req, res) {
-        try {
-            const newProduct = await inventoryService.createProdct(req.body);
-            res.status(201).json({ message: "success", data: newProduct });
-        } catch (err) {
-            res.status(400).json({ error: err.message });
         }
     }
 

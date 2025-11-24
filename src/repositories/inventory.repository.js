@@ -2,18 +2,7 @@
 const getDbPromise = require('../config/database.js'); // This is a promise now
 
 class InventoryRepository {
-    async findAll() {
-        const db = await getDbPromise; // Get the resolved db connection
-        console.log('DB instance in findAll:', db); // Debugging line
-        return await db.all("SELECT * FROM inventory");
-    }
-
-    async findById(id) {
-        const db = await getDbPromise;
-        // The '?' placeholder is automatically handled
-        return await db.get("SELECT * FROM inventory WHERE id = ?", id);
-    }
-
+    //ENDPOINT #1
     async create(data) {
         const db = await getDbPromise;
         const result = await db.run(
@@ -22,6 +11,40 @@ class InventoryRepository {
         );
         // The result object CONTAINS lastID and changes!
         return { id: result.lastID, ...data };
+    }
+
+    //ENDPOINT #2
+    async findById(id) {
+        const db = await getDbPromise;
+        // The '?' placeholder is automatically handled
+        return await db.get("SELECT * FROM inventory WHERE id = ?", id);
+    }
+
+    //ENDPOINT #3
+    async decrementProduct(id, quantity) {
+        const db = await getDbPromise;
+        const result = await db.run(
+            'UPDATE inventory SET productQuantity = productQuantity - ? WHERE id = ? AND productQuantity >= ?',
+            quantity, id, quantity
+        );
+        if (result.changes !== 1) { throw new Error(`Insufficient stock to decrement item ${id}`); }
+        return { changes: result.changes };
+    }
+    
+    async findAll() {
+        const db = await getDbPromise; // Get the resolved db connection
+        console.log('DB instance in findAll:', db); // Debugging line
+        return await db.all("SELECT * FROM inventory");
+    }
+
+    //ENDPOINT #4
+    async incrementProduct(id, quantity) {
+        const db = await getDbPromise;
+        const result = await db.run(
+            'UPDATE inventory SET productQuantity = productQuantity + ? WHERE id = ?',
+            quantity, id
+        );
+        return { changes: result.changes };
     }
 
     async update(id, data) {
