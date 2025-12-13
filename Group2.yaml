@@ -1,0 +1,163 @@
+openapi: 3.1.0
+info:
+  title: Lab 9
+  contact: {}
+  version: '1.0'
+jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
+servers:
+- url: http://localhost:8080/api
+  variables: {}
+paths:
+  /inventory:
+    post:
+      tags:
+      - Misc
+      summary: Add Product to Inventory
+      operationId: AddProducttoInventory
+      parameters: []
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              allOf:
+              - $ref: '#/components/schemas/AddProducttoInventoryRequest'
+              - examples:
+                - productName: 'Test Product #2'
+                  productQuantity: 23
+              contentMediaType: application/json
+            example:
+              productName: 'Test Product #2'
+              productQuantity: 23
+        required: true
+      responses:
+        '200':
+          description: ''
+          headers: {}
+      deprecated: false
+    parameters: []
+  /inventory/1:
+    get:
+      tags:
+      - Misc
+      summary: Get Product Stock By ID
+      operationId: GetProductStockByID
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          headers: {}
+      deprecated: false
+    parameters: []
+  /inventory/decrement:
+    post:
+      tags:
+      - Misc
+      summary: Decrement Products
+      operationId: DecrementProducts
+      parameters: []
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/DecrementProductsRequest'
+              description: ''
+              examples:
+              - - product_id: 1
+                  quantity: 5
+              contentMediaType: application/json
+            example:
+            - product_id: 1
+              quantity: 5
+        required: true
+      responses:
+        '200':
+          description: ''
+          headers: {}
+      deprecated: false
+    parameters: []
+  /inventory/increment:
+    post:
+      tags:
+      - Misc
+      summary: Increment Products
+      operationId: IncrementProducts
+      parameters: []
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/IncrementProductsRequest'
+              description: ''
+              examples:
+              - - product_id: 1
+                  quantity: 5
+              contentMediaType: application/json
+            example:
+            - product_id: 1
+              quantity: 5
+        required: true
+      responses:
+        '200':
+          description: ''
+          headers: {}
+      deprecated: false
+    parameters: []
+components:
+  schemas:
+    AddProducttoInventoryRequest:
+      title: AddProducttoInventoryRequest
+      required:
+      - productName
+      - productQuantity
+      type: object
+      properties:
+        productName:
+          type: string
+        productQuantity:
+          type: integer
+          contentEncoding: int32
+      examples:
+      - productName: 'Test Product #2'
+        productQuantity: 23
+    DecrementProductsRequest:
+      title: DecrementProductsRequest
+      required:
+      - product_id
+      - quantity
+      type: object
+      properties:
+        product_id:
+          type: integer
+          contentEncoding: int32
+        quantity:
+          type: integer
+          contentEncoding: int32
+      examples:
+      - product_id: 1
+        quantity: 5
+    IncrementProductsRequest:
+      title: IncrementProductsRequest
+      required:
+      - product_id
+      - quantity
+      type: object
+      properties:
+        product_id:
+          type: integer
+          contentEncoding: int32
+        quantity:
+          type: integer
+          contentEncoding: int32
+      examples:
+      - product_id: 1
+        quantity: 5
+tags:
+- name: Misc
+  description: ''

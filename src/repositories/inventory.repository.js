@@ -31,12 +31,6 @@ class InventoryRepository {
         return { changes: result.changes };
     }
     
-    async findAll() {
-        const db = await getDbPromise; // Get the resolved db connection
-        console.log('DB instance in findAll:', db); // Debugging line
-        return await db.all("SELECT * FROM inventory");
-    }
-
     //ENDPOINT #4
     async incrementProduct(id, quantity) {
         const db = await getDbPromise;
@@ -45,6 +39,12 @@ class InventoryRepository {
             quantity, id
         );
         return { changes: result.changes };
+    }
+
+    async findAll() {
+        const db = await getDbPromise; // Get the resolved db connection
+        console.log('DB instance in findAll:', db); // Debugging line
+        return await db.all("SELECT * FROM inventory");
     }
 
     async update(id, data) {
