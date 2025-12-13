@@ -1,163 +1,171 @@
 openapi: 3.1.0
 info:
-  title: Lab 9
+  title: Lab 10
+  version: "1.0"
   contact: {}
-  version: '1.0'
 jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
+
 servers:
-- url: http://localhost:8080/api
-  variables: {}
+  - url: http://localhost:8080/api
+    variables: {}
+
 paths:
   /inventory:
     post:
       tags:
-      - Misc
+        - Misc
       summary: Add Product to Inventory
       operationId: AddProducttoInventory
       parameters: []
       requestBody:
-        description: ''
+        description: Add a new product to the inventory
+        required: true
         content:
           application/json:
             schema:
-              allOf:
-              - $ref: '#/components/schemas/AddProducttoInventoryRequest'
-              - examples:
-                - productName: 'Test Product #2'
-                  productQuantity: 23
-              contentMediaType: application/json
+              $ref: '#/components/schemas/AddProducttoInventoryRequest'
             example:
-              productName: 'Test Product #2'
+              productName: "Test Product #2"
               productQuantity: 23
-        required: true
       responses:
-        '200':
-          description: ''
+        "200":
+          description: Product added successfully
           headers: {}
-      deprecated: false
     parameters: []
-  /inventory/1:
+
+  /inventory/{productId}:
     get:
       tags:
-      - Misc
+        - Misc
       summary: Get Product Stock By ID
       operationId: GetProductStockByID
-      parameters: []
+      parameters:
+        - in: path
+          name: productId
+          required: true
+          schema:
+            type: integer
+          description: ID of the product to fetch
       responses:
-        '200':
-          description: ''
+        "200":
+          description: Product found
           headers: {}
-      deprecated: false
+        "404":
+          description: Product not found
+          headers: {}
     parameters: []
+
   /inventory/decrement:
     post:
       tags:
-      - Misc
+        - Misc
       summary: Decrement Products
       operationId: DecrementProducts
       parameters: []
       requestBody:
-        description: ''
+        description: List of products and quantities to decrement from stock
+        required: true
         content:
           application/json:
             schema:
               type: array
               items:
                 $ref: '#/components/schemas/DecrementProductsRequest'
-              description: ''
-              examples:
-              - - product_id: 1
-                  quantity: 5
-              contentMediaType: application/json
             example:
-            - product_id: 1
-              quantity: 5
-        required: true
+              - product_id: 1
+                quantity: 5
+              - product_id: 2
+                quantity: 3
       responses:
-        '200':
-          description: ''
+        "200":
+          description: Stock decremented successfully
+          headers: {}
+        "409":
+          description: Insufficient stock for one or more products
           headers: {}
       deprecated: false
     parameters: []
+
   /inventory/increment:
     post:
       tags:
-      - Misc
+        - Misc
       summary: Increment Products
       operationId: IncrementProducts
       parameters: []
       requestBody:
-        description: ''
+        description: List of products and quantities to add back to stock
+        required: true
         content:
           application/json:
             schema:
               type: array
               items:
                 $ref: '#/components/schemas/IncrementProductsRequest'
-              description: ''
-              examples:
-              - - product_id: 1
-                  quantity: 5
-              contentMediaType: application/json
             example:
-            - product_id: 1
-              quantity: 5
-        required: true
+              - product_id: 1
+                quantity: 5
+              - product_id: 3
+                quantity: 10
       responses:
-        '200':
-          description: ''
+        "200":
+          description: Stock incremented successfully
           headers: {}
       deprecated: false
     parameters: []
+
 components:
   schemas:
     AddProducttoInventoryRequest:
       title: AddProducttoInventoryRequest
-      required:
-      - productName
-      - productQuantity
       type: object
+      required:
+        - productName
+        - productQuantity
       properties:
         productName:
           type: string
         productQuantity:
           type: integer
-          contentEncoding: int32
+          format: int32
       examples:
-      - productName: 'Test Product #2'
-        productQuantity: 23
+        - productName: "Test Product #2"
+          productQuantity: 23
+
     DecrementProductsRequest:
       title: DecrementProductsRequest
-      required:
-      - product_id
-      - quantity
       type: object
+      required:
+        - product_id
+        - quantity
       properties:
         product_id:
           type: integer
-          contentEncoding: int32
+          format: int32
         quantity:
           type: integer
-          contentEncoding: int32
+          format: int32
       examples:
-      - product_id: 1
-        quantity: 5
+        - product_id: 1
+          quantity: 5
+
     IncrementProductsRequest:
       title: IncrementProductsRequest
-      required:
-      - product_id
-      - quantity
       type: object
+      required:
+        - product_id
+        - quantity
       properties:
         product_id:
           type: integer
-          contentEncoding: int32
+          format: int32
         quantity:
           type: integer
-          contentEncoding: int32
+          format: int32
       examples:
-      - product_id: 1
-        quantity: 5
+        - product_id: 1
+          quantity: 5
+
 tags:
-- name: Misc
-  description: ''
+  - name: Misc
+    description: ""
